@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 3: Football Field</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+        }
+
+        #field {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-color: #4CAF50; 
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Soccer_Field_Transparant.svg/1200px-Soccer_Field_Transparant.svg.png');
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        #ball {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            top: 0;
+            left: 0;
+            transition: all 0.6s ease-out; 
+            
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/d/d3/Soccerball.svg');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="field">
+        <div id="ball"></div>
+    </div>
+
+    <script>
+        const field = document.getElementById('field');
+        const ball = document.getElementById('ball');
+
+        field.addEventListener('click', function(event) {
+            const fieldRect = field.getBoundingClientRect();
+
+            let clickX = event.clientX;
+            let clickY = event.clientY;
+
+            let ballHalfSize = 50; 
+            let newLeft = clickX - ballHalfSize;
+            let newTop = clickY - ballHalfSize;
+
+            if (newLeft < 0) {
+                newLeft = 0;
+            }
+
+            if (newTop < 0) {
+                newTop = 0;
+            }
+
+            if (newLeft + ball.clientWidth > field.clientWidth) {
+                newLeft = field.clientWidth - ball.clientWidth;
+            }
+
+            if (newTop + ball.clientHeight > field.clientHeight) {
+                newTop = field.clientHeight - ball.clientHeight;
+            }
+
+            ball.style.left = newLeft + 'px';
+            ball.style.top = newTop + 'px';
+        });
+    </script>
+</body>
+</html>
